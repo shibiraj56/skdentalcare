@@ -62,4 +62,6 @@ The existing premium UI, automatic Google Maps, disabled Resend and WhatsApp dem
 
 ## Release status
 
-Local verification is complete. Remote Vercel verification and the final commit hash will be recorded here after the approved main-branch push.
+Commit `5511f23fb292b671e0771c19160172689a1ab96a` was pushed to `main`, and `origin/main` matches it. The deployed Vercel URL returned HTTP 200 and passed a live Chromium check at 412×922: the hero image loaded, document `scrollWidth` stayed within the 412 px viewport, and the header, banner, hero heading, description, and CTA bounds were all inside the viewport.
+
+Remote verification screenshot: [deployed 412×922](screenshots/phase-07.2/deployed-412x922.png)
