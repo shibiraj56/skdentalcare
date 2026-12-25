@@ -5,7 +5,7 @@ import { clinic } from '@/config/clinic'
 export function Footer() {
   return (
     <footer id="footer" className="border-t border-border bg-primary text-primary-foreground">
-      <Container className="grid gap-12 py-16 md:grid-cols-[1.2fr_0.8fr_0.8fr] lg:py-20">
+      <Container className="grid min-w-0 gap-12 py-16 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] lg:py-20">
         <div>
           <div className="flex items-center gap-3">
             <img

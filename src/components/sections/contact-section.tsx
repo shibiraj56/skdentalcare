@@ -40,7 +40,7 @@ export function ContactSection({ onAppointment }: { onAppointment: () => void })
     <div ref={sectionRef}>
       <Section id="contact" className="border-t border-border bg-secondary">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-stretch">
+          <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-stretch">
             <div>
               <SectionHeading
                 eyebrow="Find your way here"

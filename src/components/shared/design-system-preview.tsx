@@ -25,7 +25,7 @@ export function DesignSystemPreview() {
           </div>
           <Badge>Not in production</Badge>
         </div>
-        <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1fr_1fr]">
+        <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div className="rounded-[var(--radius-card)] border border-border bg-card p-6">
             <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
               Actions

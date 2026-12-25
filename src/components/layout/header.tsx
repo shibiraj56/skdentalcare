@@ -30,10 +30,10 @@ export function Header({ onAppointment }: { onAppointment: () => void }) {
         Skip to content
       </a>
       <header className="sticky top-0 z-[var(--z-header)] border-b border-border/80 bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-[4.5rem] max-w-[76rem] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-[4.5rem] min-w-0 max-w-[76rem] items-center justify-between px-5 sm:px-8 lg:px-12">
           <a
             href="#home"
-            className="flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex min-w-0 shrink items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`${clinic.name} home`}
           >
             <img
@@ -59,7 +59,7 @@ export function Header({ onAppointment }: { onAppointment: () => void }) {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Button className="hidden sm:inline-flex" size="sm" onClick={handleAppointment}>
               Appointment enquiry <ArrowUpRight size={15} />
             </Button>

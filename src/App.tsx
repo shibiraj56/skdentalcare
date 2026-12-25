@@ -28,7 +28,7 @@ function App() {
   return (
     <div className="min-h-screen bg-background pb-20 md:pb-0">
       <Header onAppointment={openAppointment} />
-      <div className="border-b border-border bg-foreground px-5 py-2 text-center text-[10px] font-bold uppercase tracking-[0.16em] text-primary-foreground/80">
+      <div className="border-b border-border bg-foreground px-4 py-2 text-center text-[10px] font-bold uppercase leading-4 tracking-[0.12em] text-primary-foreground/80 sm:px-5 sm:tracking-[0.16em]">
         {siteConfig.demoLabel}
       </div>
       <main id="main-content">
@@ -39,7 +39,7 @@ function App() {
           className="bg-[#103d35] py-[var(--space-section)] text-white"
         >
           <Container>
-            <div className="grid gap-10 lg:grid-cols-[0.62fr_1.38fr] lg:items-center">
+            <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)] lg:items-center">
               <SectionHeading
                 tone="inverse"
                 eyebrow="A considered environment"
@@ -65,7 +65,7 @@ function App() {
         </section>
         <Section className="bg-background">
           <Container>
-            <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end">
               <SectionHeading
                 eyebrow="A thoughtful care experience"
                 title="Clear from the first click to the first conversation."

@@ -89,10 +89,7 @@ body {
 }
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
-}
-body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 a {
   color: inherit;

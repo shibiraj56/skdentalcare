@@ -6,7 +6,7 @@ export function FaqSection() {
   return (
     <Section id="faq">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <SectionHeading
             eyebrow="Frequently asked questions"
             title="A little more clarity."

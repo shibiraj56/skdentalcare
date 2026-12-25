@@ -102,7 +102,7 @@ export function AppointmentEnquiry() {
   return (
     <Section id="appointment" className="bg-card">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-start">
           <div>
             <SectionHeading
               eyebrow="Plan your visit"

@@ -39,7 +39,7 @@ export function PatientExperience() {
   return (
     <Section id="journey" className="bg-primary text-primary-foreground">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-end">
           <SectionHeading
             tone="inverse"
             eyebrow="The patient journey"
