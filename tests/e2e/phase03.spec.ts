@@ -1,0 +1,60 @@
+import { expect, test } from '@playwright/test'
+
+test('appointment form shows validation and creates a simulated demo submission', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.locator('#appointment').scrollIntoViewIfNeeded()
+  await page.locator('#fullName').fill('Synthetic Test Patient')
+  await page.locator('#mobileNumber').fill('12345')
+  await page.locator('#preferredDate').fill('2000-01-01')
+  await page.locator('#preferredTime').selectOption('morning')
+  await page.locator('#consultationCategory').selectOption('general-enquiry')
+  await page.getByRole('button', { name: /Request Appointment/i }).click()
+  await expect(page.getByText('Enter a valid Indian mobile number.')).toBeVisible()
+  await expect(page.getByText('Please choose today or a future date.')).toBeVisible()
+
+  await page.goto('/')
+  await page.locator('#appointment').scrollIntoViewIfNeeded()
+  await page.locator('#fullName').fill('Synthetic Test Patient')
+  await page.locator('#mobileNumber').fill('+91 98765 43210')
+  const futureDate = new Date()
+  futureDate.setDate(futureDate.getDate() + 1)
+  const dateValue = futureDate.toISOString().slice(0, 10)
+  await page.locator('#mobileNumber').fill('+91 98765 43210')
+  await page.locator('#preferredDate').fill(dateValue)
+  await page.locator('#preferredTime').selectOption('morning')
+  await page.locator('#consultationCategory').selectOption('general-enquiry')
+  await page.locator('input[type="checkbox"]').first().check()
+  await page.getByRole('button', { name: /Request Appointment/i }).click()
+  await expect(page.getByText('Appointment enquiry submitted!')).toBeVisible()
+  await expect(page.getByText(/private demo simulated the submission/i)).toBeVisible()
+  await expect(page.getByRole('button', { name: /Contact on WhatsApp/i })).toBeDisabled()
+})
+
+test('unverified doctor and testimonial content stays hidden', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByText(/Meet our doctors/i)).toHaveCount(0)
+  await expect(page.getByText(/patient reviews/i)).toHaveCount(0)
+  await expect(page.getByText(/Explore dental care/i)).toBeVisible()
+})
+
+test('captures Phase 03 evidence screenshots', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await page.screenshot({ path: 'docs/screenshots/phase-03/full-page-desktop.png', fullPage: true })
+  await page.screenshot({ path: 'docs/screenshots/phase-03/desktop-hero.png' })
+  await page.locator('#appointment').scrollIntoViewIfNeeded()
+  await page.screenshot({ path: 'docs/screenshots/phase-03/appointment-form.png' })
+  await page.locator('#mobileNumber').fill('12345')
+  await page.getByRole('button', { name: /Request Appointment/i }).click()
+  await page.screenshot({ path: 'docs/screenshots/phase-03/form-validation.png' })
+  await page.locator('#contact').scrollIntoViewIfNeeded()
+  await page.screenshot({ path: 'docs/screenshots/phase-03/contact-section.png' })
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  await page.screenshot({ path: 'docs/screenshots/phase-03/mobile-navigation.png' })
+  await page.screenshot({ path: 'docs/screenshots/phase-03/full-page-mobile.png', fullPage: true })
+})
